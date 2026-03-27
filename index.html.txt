@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Murali & Monika | Sacred Union</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200;14..32,300;14..32,400;14..32,500;14..32,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* subtle luxury, but links still clickable */
+    }
+
+    body {
+      background: #0a0704; /* rich dark base for cinematic contrast, but hero is light/dark balanced */
+      overflow-x: hidden;
+      font-smoothing: antialiased;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* MAIN HERO SECTION — full viewport with luxurious overflow hidden but scrollable content */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fef9f0; /* warm ivory base fallback */
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* CINEMATIC BACKGROUND LAYER */
+    .cinematic-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(1.02) contrast(1.05) saturate(0.92);
+      transform: scale(1.02);
+      transition: transform 0.3s ease-out;
+    }
+
+    /* OVERLAY GRADIENT — soft light + divine glow */
+    .overlay-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 40%, rgba(255,250,235,0.35) 0%, rgba(245,240,228,0.6) 100%);
+      z-index: 1;
+      backdrop-filter: blur(1px);
+    }
+
+    /* FLOATING PARTICLES CANVAS */
+    #particles-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* MAIN CONTENT CARD — glassmorphism with soft blur and premium shadow */
+    .luxury-card {
+      position: relative;
+      z-index: 10;
+      max-width: 1280px;
+      width: 90%;
+      margin: 4rem auto;
+      background: rgba(255, 252, 245, 0.72);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(245, 225, 180, 0.35) inset, 0 20px 40px -12px rgba(0,0,0,0.2);
+      padding: 3rem 2.8rem;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(220, 195, 140, 0.35);
+    }
+
+    /* central content container */
+    .content-inner {
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* glowing spiritual cross icon (subtle) */
+    .divine-symbol {
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.1s;
+    }
+    .divine-symbol i {
+      font-size: 2rem;
+      color: #d4af6a;
+      text-shadow: 0 0 12px rgba(212, 175, 106, 0.6);
+      filter: drop-shadow(0 0 4px rgba(255,215,140,0.5));
+    }
+
+    /* blessed intro line */
+    .blessing-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      font-weight: 300;
+      color: #ad8e5a;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards;
+      animation-delay: 0.2s;
+      word-break: keep-all;
+    }
+
+    /* couple names — absolute centerpiece */
+    .names {
+      margin: 1.2rem 0 1rem;
+      opacity: 0;
+      transform: scale(0.96);
+      animation: scaleGlow 1s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      animation-delay: 0.3s;
+    }
+    .names h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 10vw, 5.8rem);
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: #2c2418;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      background: linear-gradient(135deg, #3b2e22, #9b7e55);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .names .ampersand {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 300;
+      background: none;
+      color: #c8aa6e;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      margin: 0 0.3rem;
+    }
+
+    /* family invitation text */
+    .invite-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #3c3429;
+      max-width: 620px;
+      margin: 1rem auto 1.8rem auto;
+      letter-spacing: 0.2px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.45s;
+    }
+    .invite-text .family {
+      font-weight: 450;
+      color: #a98248;
+    }
+
+    /* golden divider */
+    .gold-divider {
+      width: 80px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #e4c48b, #f5e2b0, #e4c48b, transparent);
+      margin: 1.5rem auto 2rem auto;
+      opacity: 0;
+      animation: fadeWidth 0.8s ease forwards;
+      animation-delay: 0.55s;
+    }
+
+    /* details grid layout */
+    .details-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 2rem 0 2.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+      animation-delay: 0.65s;
+    }
+    .event-card {
+      background: rgba(255, 248, 235, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 1.4rem 1.8rem;
+      min-width: 260px;
+      flex: 1;
+      text-align: left;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(212, 175, 106, 0.25);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+    }
+    .event-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 106, 0.6);
+      box-shadow: 0 15px 28px -12px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 252, 245, 0.85);
+    }
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #b48c48;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .event-title i {
+      font-size: 1.3rem;
+      color: #dbb46a;
+    }
+    .event-detail {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #3a2e22;
+      font-weight: 350;
+      margin-bottom: 1rem;
+    }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 106, 0.12);
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #ab823f;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(2px);
+      border: 0.5px solid rgba(212, 175, 106, 0.3);
+      letter-spacing: 0.3px;
+    }
+    .map-link i {
+      font-size: 0.8rem;
+      transition: transform 0.2s;
+    }
+    .map-link:hover {
+      background: #dbb46a;
+      color: #2c2418;
+      border-color: transparent;
+      box-shadow: 0 5px 12px rgba(187, 146, 70, 0.3);
+      transform: scale(1.02);
+    }
+    .map-link:hover i {
+      transform: translateX(3px);
+    }
+
+    /* love note & signature */
+    .love-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #7c6846;
+      margin: 2rem 0 0.8rem;
+      border-top: 1px dashed rgba(212, 175, 106, 0.4);
+      padding-top: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+      animation-delay: 0.85s;
+    }
+    .signature {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      color: #af8f58;
+      margin-top: 0.3rem;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+      animation-delay: 0.95s;
+    }
+
+    /* animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleGlow {
+      0% { opacity: 0; transform: scale(0.96); filter: blur(2px);}
+      100% { opacity: 1; transform: scale(1); filter: blur(0);}
+    }
+    @keyframes fadeWidth {
+      0% { opacity: 0; width: 0px; }
+      100% { opacity: 1; width: 80px; }
+    }
+
+    /* responsive finesse */
+    @media (max-width: 780px) {
+      .luxury-card {
+        padding: 2rem 1.5rem;
+        width: 92%;
+        margin: 2.5rem auto;
+      }
+      .details-grid {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .event-card {
+        text-align: center;
+      }
+      .map-link {
+        justify-content: center;
+      }
+      .names h1 {
+        font-size: clamp(2.6rem, 8vw, 4rem);
+      }
+      .blessing-line {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (min-width: 1400px) {
+      .luxury-card {
+        padding: 4rem 5rem;
+      }
+      .event-card {
+        padding: 1.8rem 2rem;
+      }
+    }
+
+    /* hover micro shimmer effect on map links overall smoothness */
+    .map-link {
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.6, 1.1);
+    }
+
+    /* background subtle parallax (mouse move) */
+    .bg-parallax {
+      transition: transform 0.1s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero" id="heroSection">
+  <!-- CINEMATIC BACKGROUND (church interior + heavenly light rays) high-res & premium -->
+  <img class="cinematic-bg" id="parallaxBg" src="https://images.pexels.com/photos/1770809/pexels-photo-1770809.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="divine church interior" 
+       style="object-fit: cover; width: 100%; height: 100%;">
+  <!-- additional soft overlay + glow -->
+  <div class="overlay-glow"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- MAIN LUXURY CARD -->
+  <div class="luxury-card">
+    <div class="content-inner">
+      <div class="divine-symbol">
+        <i class="fas fa-cross"></i>
+      </div>
+      <div class="blessing-line">
+        ✨ With joyful hearts and God's blessings ✨
+      </div>
+      <div class="names">
+        <h1>Murali <span class="ampersand">&</span> Monika</h1>
+      </div>
+      <div class="invite-text">
+        We, along with our families,<br>
+        cordially invite you to celebrate the holy union of<br>
+        <span class="family">💍 Murali & Monika 💍</span><br>
+        as they embark on a new journey together.
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <!-- WEDDING + RECEPTION double column -->
+      <div class="details-grid">
+        <!-- Ceremony block -->
+        <div class="event-card">
+          <div class="event-title">
+            <i class="fas fa-church"></i> 🕊️ Wedding Ceremony
+          </div>
+          <div class="event-detail">
+            📅 Date: 13/04/2026<br>
+            ⏰ Time: 10:00 AM onwards<br>
+            📍 Venue:<br>
+            Moksh Banquets,<br>
+            PV Narasimha Rao Marg,<br>
+            Karbala Maidan, Ranigunj,<br>
+            Hyderabad – 500003
+          </div>
+          <a href="https://maps.app.goo.gl/5Lq4nv7gWGYM8kRw7?g_st=aw" target="_blank" class="map-link" rel="noopener noreferrer">
+            <i class="fas fa-map-marker-alt"></i> Open Location <i class="fas fa-arrow-up-right-from-squares"></i>
+          </a>
+        </div>
+
+        <!-- Reception block -->
+        <div class="event-card">
+          <div class="event-title">
+            <i class="fas fa-glass-cheers"></i> 🎉 Reception
+          </div>
+          <div class="event-detail">
+            📍 Venue:<br>
+            Hotel Royal Fort,<br>
+            Opp. GVMC, Asilmetta Junction,<br>
+            Visakhapatnam – 530002<br><br>
+            <i class="fas fa-calendar-alt"></i> Same day celebration
+          </div>
+          <a href="https://maps.app.goo.gl/4vS4EycEYAinutgV8?g_st=aw" target="_blank" class="map-link" rel="noopener noreferrer">
+            <i class="fas fa-map-marker-alt"></i> Open Location <i class="fas fa-arrow-up-right-from-squares"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="love-note">
+        🤍 Your presence and blessings mean the world to us. Kindly join us and make our special day memorable.
+      </div>
+      <div class="signature">
+        With love, <br> Murali & Monika Families 💫
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- FLOATING PARTICLES (glowing dust, subtle luxury) ----------
+    const canvas = document.getElementById('particles-canvas');
+    let ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    const PARTICLE_COUNT = 65;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = document.querySelector('.hero').offsetHeight;
+      canvas.width = width;
+      canvas.height = height;
+      initParticles();
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 2.5 + 0.8,
+          alpha: Math.random() * 0.4 + 0.2,
+          speedX: (Math.random() - 0.5) * 0.2,
+          speedY: (Math.random() - 0.5) * 0.1 + 0.05,
+          glow: Math.random() * 0.5 + 0.3,
+        });
+      }
+    }
+
+    function drawParticles() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      for (let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 215, 165, ${p.alpha * 0.7})`;
+        ctx.shadowColor = `rgba(212, 175, 106, 0.6)`;
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        // add tiny spark
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(p.x-0.6, p.y-0.4, p.radius*0.3, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(255, 235, 180, 0.9)`;
+        ctx.fill();
+      }
+      // reset shadow
+      ctx.shadowBlur = 0;
+    }
+
+    function updateParticles() {
+      for (let p of particles) {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        if (p.y < -10) p.y = height + 10;
+        if (p.y > height + 10) p.y = -10;
+      }
+    }
+
+    function animateParticles() {
+      updateParticles();
+      drawParticles();
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+    });
+    resizeCanvas();
+    animateParticles();
+
+    // subtle parallax effect on background based on mouse movement
+    const bgImg = document.getElementById('parallaxBg');
+    const heroDiv = document.getElementById('heroSection');
+    if (bgImg) {
+      heroDiv.addEventListener('mousemove', (e) => {
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+        const moveX = (mouseX - 0.5) * 12;
+        const moveY = (mouseY - 0.5) * 8;
+        bgImg.style.transform = `scale(1.03) translate(${moveX * 0.8}px, ${moveY * 0.8}px)`;
+      });
+      heroDiv.addEventListener('mouseleave', () => {
+        bgImg.style.transform = 'scale(1.02) translate(0px, 0px)';
+      });
+    }
+
+    // additional hover glow micro-interaction for location links (already done by CSS)
+    // but also we apply soft shimmer on hover for links
+    const allMapLinks = document.querySelectorAll('.map-link');
+    allMapLinks.forEach(link => {
+      link.addEventListener('mouseenter', (e) => {
+        let icon = link.querySelector('i');
+        if(icon) icon.style.filter = 'drop-shadow(0 0 6px #f5e2b0)';
+      });
+      link.addEventListener('mouseleave', (e) => {
+        let icon = link.querySelector('i');
+        if(icon) icon.style.filter = 'none';
+      });
+    });
+
+    // add subtle "glow cross" effect repeating
+    const crossIcon = document.querySelector('.divine-symbol i');
+    if(crossIcon) {
+      setInterval(() => {
+        crossIcon.style.textShadow = '0 0 16px rgba(212, 175, 106, 0.9)';
+        setTimeout(() => {
+          crossIcon.style.textShadow = '0 0 8px rgba(212, 175, 106, 0.5)';
+        }, 800);
+      }, 2200);
+    }
+
+    // small parallax on card while mouse move (ultra premium depth)
+    const luxuryCard = document.querySelector('.luxury-card');
+    if(luxuryCard) {
+      heroDiv.addEventListener('mousemove', (e) => {
+        const mouseXnorm = (e.clientX / window.innerWidth) * 2 - 1;
+        const mouseYnorm = (e.clientY / window.innerHeight) * 2 - 1;
+        const moveCardX = mouseXnorm * 3;
+        const moveCardY = mouseYnorm * 2;
+        luxuryCard.style.transform = `translate(${moveCardX * 0.4}px, ${moveCardY * 0.3}px)`;
+      });
+      heroDiv.addEventListener('mouseleave', () => {
+        luxuryCard.style.transform = 'translate(0px, 0px)';
+      });
+    }
+
+    // ensure that on all devices no overflow or weirdness: set min height of hero based on content
+    function adjustHeroHeight() {
+      const hero = document.querySelector('.hero');
+      if(hero) {
+        hero.style.minHeight = '100vh';
+        hero.style.height = 'auto';
+      }
+      resizeCanvas(); // reinit canvas with new height after card load
+    }
+    window.addEventListener('load', adjustHeroHeight);
+    window.addEventListener('resize', adjustHeroHeight);
+  })();
+</script>
+</body>
+</html>
